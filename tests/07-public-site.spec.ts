@@ -87,10 +87,31 @@ test.describe("Public site — Smoke tests", () => {
     await page.goto("/");
     const body = page.locator("body");
     // These should exist somewhere in the navigation
-    await expect(body).toContainText(/Blog|blog/);
+    await expect(body).toContainText(/Journal/);
     await expect(body).toContainText(/Portfolio|portfolio/);
     await expect(body).toContainText(/Service/i);
   });
+
+  test("nothing is cut off at the right edge on desktop", async ({ page, viewport }) => {
+    await page.goto("/");
+    const layoutWidth = await page.evaluate(() => {
+      document.body.style.overflowX = "visible";
+      return document.documentElement.scrollWidth;
+    });
+    expect(layoutWidth).toBeLessThanOrEqual(viewport!.width);
+  });
+
+  // The header is fixed, so the page width above does not include it.
+  for (const width of [1024, 1280, 1366, 1440]) {
+    test(`header fits a ${width}px window`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto("/faq");
+      const rightEdge = await page.evaluate(() =>
+        Math.max(...[...document.querySelectorAll("header a, header button")].map((el) => el.getBoundingClientRect().right))
+      );
+      expect(rightEdge).toBeLessThanOrEqual(width);
+    });
+  }
 
   test("images on home page have alt attributes", async ({ page }) => {
     await page.goto("/");

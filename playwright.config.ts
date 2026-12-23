@@ -10,6 +10,7 @@ export default defineConfig({
   globalSetup: "./tests/global-setup.ts",
   use: {
     baseURL: "http://localhost:3000",
+    locale: "fr-FR", // the assertions below expect the French site
     trace: "on-first-retry",
     screenshot: "only-on-failure",
     storageState: "tests/.auth/state.json",

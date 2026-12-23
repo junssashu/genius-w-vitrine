@@ -15,7 +15,7 @@ export const SocialLinks = ({ className, variant = "row" }: Props) => {
   const t = useT();
   const s = t.social;
   return (
-    <ul className={cn("flex gap-4", variant === "column" && "flex-col gap-3", className)}>
+    <ul className={cn("flex flex-wrap gap-x-4 gap-y-3", variant === "column" && "flex-col", className)}>
       <li>
         <a href={brand.socials.instagram} target="_blank" rel="noopener noreferrer me" aria-label={s.instagramAria} className={ITEM_CLASS}>
           <InstagramIcon size={ICON_SIZE} /> Instagram

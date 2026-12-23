@@ -59,7 +59,7 @@ test.describe("Mobile — Responsive & Navigation", () => {
     await hamburger.tap();
 
     // The mobile nav panel should now be visible
-    const mobilePanel = page.locator("#mobile-nav");
+    const mobilePanel = page.locator('#mobile-nav [role="dialog"]');
     await expect(mobilePanel).toBeVisible({ timeout: 3000 });
     // Check aria-expanded is true
     await expect(hamburger).toHaveAttribute("aria-expanded", "true");
@@ -68,7 +68,7 @@ test.describe("Mobile — Responsive & Navigation", () => {
   test("mobile nav panel contains navigation links", async ({ page }) => {
     await page.goto("/");
     await page.locator('button[aria-controls="mobile-nav"]').tap();
-    const panel = page.locator("#mobile-nav");
+    const panel = page.locator('#mobile-nav [role="dialog"]');
     await expect(panel).toBeVisible({ timeout: 3000 });
     // There should be nav links in the panel
     const links = panel.locator("a");
@@ -91,7 +91,7 @@ test.describe("Mobile — Responsive & Navigation", () => {
     await page.goto("/");
     await page.locator('button[aria-controls="mobile-nav"]').tap();
 
-    const panel = page.locator("#mobile-nav");
+    const panel = page.locator('#mobile-nav [role="dialog"]');
     await expect(panel).toBeVisible({ timeout: 3000 });
 
     // Find and tap a nav link in the panel (e.g., Blog)
@@ -125,6 +125,18 @@ test.describe("Mobile — Responsive & Navigation", () => {
     const viewportWidth = await page.evaluate(() => window.innerWidth);
     expect(bodyWidth).toBeLessThanOrEqual(viewportWidth + 2);
   });
+
+  // window.innerWidth grows with the overflow, so compare with the phone's own width.
+  for (const path of ["/", "/contact", "/portfolio", "/temoignages", "/services", "/faq"]) {
+    test(`${path} is laid out no wider than the phone`, async ({ page, viewport }) => {
+      await page.goto(path);
+      const layoutWidth = await page.evaluate(() => {
+        document.body.style.overflowX = "visible";
+        return document.documentElement.scrollWidth;
+      });
+      expect(layoutWidth).toBeLessThanOrEqual(viewport!.width);
+    });
+  }
 
   test("admin login page is usable on mobile", async ({ page }) => {
     await page.goto("/admin/login");
