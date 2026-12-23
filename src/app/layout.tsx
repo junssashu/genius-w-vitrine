@@ -10,9 +10,11 @@ import { OrgJsonLd } from "@/components/layout/json-ld";
 import { PreferencesProvider } from "@/components/providers/preferences-provider";
 import { ThemeScript } from "@/components/providers/theme-script";
 import { GreetingBanner } from "@/components/layout/greeting-banner";
+import { DemoNotice } from "@/components/layout/demo-notice";
 import { readServerPrefs } from "@/lib/server-prefs";
 import { DICTIONARIES } from "@/lib/i18n/dictionaries";
 import { brand } from "@/lib/brand";
+import { isDemo } from "@/lib/demo";
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
@@ -38,6 +40,9 @@ const manrope = Manrope({
 
 const OG_LOCALE: Record<"fr" | "en", string> = { fr: "fr_FR", en: "en_GB" };
 
+const INDEXED: Metadata["robots"] = { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } };
+const NOT_INDEXED: Metadata["robots"] = { index: false, follow: false };
+
 export const generateMetadata = async (): Promise<Metadata> => {
   const { lang } = await readServerPrefs();
   const dict = DICTIONARIES[lang];
@@ -61,7 +66,7 @@ export const generateMetadata = async (): Promise<Metadata> => {
       type: "website",
     },
     twitter: { card: "summary_large_image", title: dict.meta.rootTitle, description: dict.meta.rootDesc },
-    robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
+    robots: isDemo ? NOT_INDEXED : INDEXED,
   };
 };
 
@@ -95,13 +100,14 @@ export default async function RootLayout({
           <div className="grain" aria-hidden />
           <Nav />
           <div className="pt-20 lg:pt-24">
+            {isDemo ? <DemoNotice /> : null}
             <GreetingBanner />
             <main id="main" tabIndex={-1} className="relative">
               {children}
             </main>
           </div>
           <Footer />
-          <OrgJsonLd />
+          {isDemo ? null : <OrgJsonLd />}
         </PreferencesProvider>
       </body>
     </html>

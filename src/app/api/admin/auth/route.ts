@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { createAdminToken, ADMIN_COOKIE, COOKIE_MAX_AGE } from "@/lib/auth";
+import { adminPassword, createAdminToken, ADMIN_COOKIE, COOKIE_MAX_AGE } from "@/lib/auth";
 
 export async function POST(req: Request) {
-  const password = process.env.ADMIN_PASSWORD;
+  const password = adminPassword();
   if (!password) {
     return NextResponse.json(
       { error: "Admin access not configured. Set ADMIN_PASSWORD in your environment." },

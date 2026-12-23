@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { brand } from "@/lib/brand";
+import { isDemo } from "@/lib/demo";
 import { navLinks } from "@/lib/nav";
 import { portfolio } from "@/lib/portfolio";
 import { posts } from "@/lib/posts";
@@ -7,6 +8,7 @@ import { posts } from "@/lib/posts";
 const NOW = new Date();
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  if (isDemo) return [];
   const base = brand.url;
   const core = navLinks.map((l) => ({
     url: `${base}${l.href === "/" ? "" : l.href}`,

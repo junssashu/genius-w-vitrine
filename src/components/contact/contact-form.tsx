@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Send, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useT, usePreferences } from "@/components/providers/preferences-context";
+import { isDemo } from "@/lib/demo";
 
 type Status = "idle" | "submitting" | "sent";
 const SUBMIT_DELAY_MS = 700;
@@ -13,7 +14,7 @@ const LABEL = "text-[0.65rem] tracking-[0.22em] uppercase text-ivory/55";
 
 export const ContactForm = () => {
   const t = useT();
-  const c = t.contact.detail;
+  const c = isDemo ? { ...t.contact.detail, ...t.demo.form } : t.contact.detail;
   const { name: savedName, setName: persistName } = usePreferences();
   const [status, setStatus] = useState<Status>("idle");
   const [name, setNameField] = useState("");

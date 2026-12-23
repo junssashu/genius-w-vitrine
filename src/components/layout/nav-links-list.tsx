@@ -18,7 +18,7 @@ export const NavLinksList = ({ variant, onNavigate }: Props) => {
 
   if (variant === "desktop") {
     return (
-      <ul className="hidden lg:flex items-center gap-8 text-[0.78rem] tracking-[0.2em] uppercase">
+      <ul className="hidden lg:flex items-center gap-5 text-[0.78rem] tracking-[0.14em] uppercase min-[1440px]:gap-8 min-[1440px]:tracking-[0.2em]">
         {links.map((l) => {
           const active = pathname === l.href;
           return (

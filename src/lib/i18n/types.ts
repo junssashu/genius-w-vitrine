@@ -59,6 +59,7 @@ export type Dictionary = {
   faq: PageCopy & { detail: { ask: string } };
   contact: PageCopy & { detail: { coordinates: string; hours: string; hoursText: string; seeFaq: string; reply: string; received: string; receivedLede: string; namePh: string; nameLbl: string; emailLbl: string; emailPh: string; phoneLbl: string; phonePh: string; kindLbl: string; messageLbl: string; messagePh: string; kinds: { hc: string; mix: string; rtw: string; acc: string; other: string } } };
   legal: PageCopy;
+  demo: { label: string; notice: string; credit: string; adminOff: string; adminOffText: string; form: { reply: string; received: string; receivedLede: string } };
   notFound: { code: string; title: string; lede: string };
   footer: { sloganLeft: string; sloganRight: string; designedIn: string; brandLede: string };
   greeting: { cinema: string; cinemaTitle: string; statement: string; line1: string; line2: string; line3: string; line4: string; wordsTop: readonly string[]; wordsBottom: readonly string[]; wordsAria: string };

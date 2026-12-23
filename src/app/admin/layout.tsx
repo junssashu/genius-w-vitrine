@@ -5,7 +5,9 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 import { LayoutDashboard, FileText, Image, MessageSquare, Settings, LogOut, Scissors } from "lucide-react";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { signOut } from "@/lib/admin-session";
 import { cn } from "@/lib/cn";
+import { isDemo } from "@/lib/demo";
 
 const NAV_ITEMS = [
   { href: "/admin", label: "Tableau de bord", icon: LayoutDashboard, exact: true },
@@ -20,7 +22,7 @@ function AdminSidebar({ onNav }: { onNav?: () => void }) {
   const router = useRouter();
 
   const handleLogout = async () => {
-    await fetch("/api/admin/logout", { method: "POST" });
+    await signOut();
     router.push("/admin/login");
   };
 
@@ -85,6 +87,8 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
       document.getElementById("admin-cursor")?.remove();
     };
   }, []);
+
+  if (isDemo) return <div className="container-edit">{children}</div>;
 
   return (
     <div className="min-h-screen bg-ink text-ivory font-body flex">
