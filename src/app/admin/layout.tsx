@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 import { LayoutDashboard, FileText, Image, MessageSquare, Settings, LogOut, Scissors } from "lucide-react";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { signOut } from "@/lib/admin-session";
 import { cn } from "@/lib/cn";
 import { isDemo } from "@/lib/demo";
 
@@ -21,7 +22,7 @@ function AdminSidebar({ onNav }: { onNav?: () => void }) {
   const router = useRouter();
 
   const handleLogout = async () => {
-    await fetch("/api/admin/logout", { method: "POST" });
+    await signOut();
     router.push("/admin/login");
   };
 

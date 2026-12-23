@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Scissors } from "lucide-react";
 import { AdminOff } from "../_components/admin-off";
+import { signIn } from "@/lib/admin-session";
 import { isDemo } from "@/lib/demo";
 
 export default function AdminLoginPage() {
@@ -19,16 +20,11 @@ function LoginForm() {
     setLoading(true);
     setError("");
     try {
-      const res = await fetch("/api/admin/auth", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password }),
-      });
-      if (res.ok) {
+      const refusal = await signIn(password);
+      if (refusal === null) {
         window.location.href = "/admin";
       } else {
-        const data = await res.json() as { error?: string };
-        setError(data.error ?? "Erreur d'authentification");
+        setError(refusal);
       }
     } catch {
       setError("Erreur réseau, veuillez réessayer");
