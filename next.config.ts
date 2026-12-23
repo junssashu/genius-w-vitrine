@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { isDemo } from "./src/lib/demo";
 
 const nextConfig: NextConfig = {
   output: "standalone",
@@ -21,7 +22,7 @@ const nextConfig: NextConfig = {
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "X-Robots-Tag", value: "index, follow" },
+          { key: "X-Robots-Tag", value: isDemo ? "noindex, nofollow" : "index, follow" },
         ],
       },
       {

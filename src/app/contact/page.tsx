@@ -6,6 +6,7 @@ import { Section } from "@/components/ui/section";
 import { Reveal } from "@/components/ui/reveal";
 import { ContactForm } from "@/components/contact/contact-form";
 import { SocialLinks } from "@/components/ui/social-links";
+import { ContactLink } from "@/components/ui/contact-link";
 import { brand } from "@/lib/brand";
 import { getServerDict } from "@/lib/i18n/server";
 
@@ -32,9 +33,9 @@ export default async function ContactPage() {
               <div className="card-edit flex flex-col gap-5">
                 <p className="eyebrow">{c.detail.coordinates}</p>
                 <ul className="flex flex-col gap-4 text-ivory/85">
-                  <li className="icon-row gap-3"><Mail size={ICON} aria-hidden className="text-gold-bright" /> <a href={`mailto:${brand.email}`} className="link-underline">{brand.email}</a></li>
+                  <li className="icon-row gap-3"><Mail size={ICON} aria-hidden className="text-gold-bright" /> <ContactLink kind="mailto" value={brand.email} /></li>
                   {brand.phones.map((p) => (
-                    <li key={p} className="icon-row gap-3"><Phone size={ICON} aria-hidden className="text-gold-bright" /> <a href={`tel:${p.replace(/\s/g, "")}`} className="link-underline">{p}</a></li>
+                    <li key={p} className="icon-row gap-3"><Phone size={ICON} aria-hidden className="text-gold-bright" /> <ContactLink kind="tel" value={p} /></li>
                   ))}
                   <li className="icon-row gap-3"><MapPin size={ICON} aria-hidden className="text-gold-bright" /> {brand.city}, {brand.country}</li>
                 </ul>

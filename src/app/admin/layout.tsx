@@ -6,6 +6,7 @@ import { useEffect, type ReactNode } from "react";
 import { LayoutDashboard, FileText, Image, MessageSquare, Settings, LogOut, Scissors } from "lucide-react";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { cn } from "@/lib/cn";
+import { isDemo } from "@/lib/demo";
 
 const NAV_ITEMS = [
   { href: "/admin", label: "Tableau de bord", icon: LayoutDashboard, exact: true },
@@ -85,6 +86,8 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
       document.getElementById("admin-cursor")?.remove();
     };
   }, []);
+
+  if (isDemo) return <div className="container-edit">{children}</div>;
 
   return (
     <div className="min-h-screen bg-ink text-ivory font-body flex">

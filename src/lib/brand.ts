@@ -1,13 +1,29 @@
+type Contact = { email: string; phones: readonly string[]; url: string };
+
+const REAL_CONTACT: Contact = {
+  email: "juniuswabo@gmail.com",
+  phones: ["+237 695 299 095", "+237 672 473 291"],
+  url: "https://genius-wabo.com",
+};
+
+const DEMO_HOST = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const SAMPLE_CONTACT: Contact = {
+  email: "contact@example.com",
+  phones: ["+237 6XX XXX XXX"],
+  url: DEMO_HOST ? `https://${DEMO_HOST}` : "http://localhost:3000",
+};
+
+// Same test as isDemo, written out here so the compiler drops the unused details from the browser files.
+const contact = process.env.NEXT_PUBLIC_DEMO === "1" ? SAMPLE_CONTACT : REAL_CONTACT;
+
 export const brand = {
+  ...contact,
   name: "GENIUS.W",
   founder: "Junius Wabo",
   tagline: "Maison de Couture",
-  email: "juniuswabo@gmail.com",
-  phones: ["+237 695 299 095", "+237 672 473 291"],
   city: "Yaoundé",
   country: "Cameroun",
   locale: "fr-FR",
-  url: "https://genius-wabo.com",
   socials: {
     instagram:
       "https://www.instagram.com/genius_wabo.official?igsh=bTZpOW9qbmUycXFv&utm_source=qr",

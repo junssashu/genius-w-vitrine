@@ -2,8 +2,14 @@
 
 import { useState } from "react";
 import { Scissors } from "lucide-react";
+import { AdminOff } from "../_components/admin-off";
+import { isDemo } from "@/lib/demo";
 
 export default function AdminLoginPage() {
+  return isDemo ? <AdminOff /> : <LoginForm />;
+}
+
+function LoginForm() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);

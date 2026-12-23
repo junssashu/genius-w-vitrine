@@ -1,4 +1,5 @@
 import type { Dictionary } from "./types";
+import { brand } from "../brand";
 
 export const en: Dictionary = {
   nav: { "01": "Home", "02": "About", "03": "Services", "04": "Portfolio", "05": "Voices", "06": "Journal", "07": "FAQ", "08": "Contact" },
@@ -71,6 +72,14 @@ export const en: Dictionary = {
     },
   },
   legal: { eyebrow: "Legal", titleA: "Legal", titleEm: "framework", titleB: ".", lede: "Transparency on the publisher, the hosting, and how we handle your data." },
+  demo: {
+    label: "Demo",
+    notice: "This is a portfolio copy of the site made for the couture house GENIUS.W. The email and phone number are samples, and the contact form sends nothing.",
+    credit: "Site by Juns Sashu. Admin area and phone menu by Collyn Nguebeh.",
+    adminOff: "The admin area is off in this demo.",
+    adminOffText: "On the real site, the house uses it to edit its articles, looks, testimonials and services.",
+    form: { reply: "Demo: this form sends nothing", received: "Demo: nothing was sent.", receivedLede: "On the real site, a visitor sees here that their message has been received." },
+  },
   notFound: { code: "Error 404", title: "This piece no longer exists.", lede: "Perhaps it has been archived. Return home or explore the portfolio." },
   footer: {
     sloganLeft: "A house that cuts the piece before the label.",
@@ -105,7 +114,7 @@ export const en: Dictionary = {
     legal: "Legal", legalDesc: "Legal notice and privacy policy of GENIUS.W.",
   },
   legalSections: [
-    { h: "Publisher", b: "Site published by Junius Wabo, founder of GENIUS.W. Activity: styling, pattern-making, haute couture, ready-to-wear and accessories. Headquarters: Yaoundé, Cameroon. Contact: juniuswabo@gmail.com." },
+    { h: "Publisher", b: `Site published by Junius Wabo, founder of GENIUS.W. Activity: styling, pattern-making, haute couture, ready-to-wear and accessories. Headquarters: Yaoundé, Cameroon. Contact: ${brand.email}.` },
     { h: "Hosting", b: "Hosted by Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, USA." },
     { h: "Intellectual property", b: "All content (text, visuals, patterns, interface design) is the exclusive property of GENIUS.W. Any reproduction, full or partial, is forbidden without written consent." },
     { h: "Personal data", b: "Data collected via the contact form is used only to reply to your request. It is never sold or transferred." },

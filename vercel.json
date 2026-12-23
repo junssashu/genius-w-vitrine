@@ -1,0 +1,4 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "NEXT_PUBLIC_DEMO=${NEXT_PUBLIC_DEMO:-1} next build"
+}

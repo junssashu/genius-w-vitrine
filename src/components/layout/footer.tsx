@@ -5,6 +5,7 @@ import { brand } from "@/lib/brand";
 import { navLinks } from "@/lib/nav";
 import { Logo } from "@/components/ui/logo";
 import { SocialLinks } from "@/components/ui/social-links";
+import { ContactLink } from "@/components/ui/contact-link";
 import { useT } from "@/components/providers/preferences-context";
 import type { NavKey } from "@/lib/i18n/types";
 
@@ -46,9 +47,9 @@ export const Footer = () => {
         <section className="lg:col-span-4 flex flex-col gap-6" aria-labelledby="f-contact">
           <p id="f-contact" className="eyebrow">{t.common.contact}</p>
           <address className="not-italic flex flex-col gap-3 text-ivory/85">
-            <a href={`mailto:${brand.email}`} className="link-underline w-fit">{brand.email}</a>
+            <ContactLink kind="mailto" value={brand.email} className="w-fit" />
             {brand.phones.map((p) => (
-              <a key={p} href={`tel:${p.replace(/\s/g, "")}`} className="link-underline w-fit">{p}</a>
+              <ContactLink key={p} kind="tel" value={p} className="w-fit" />
             ))}
             <span className="text-ivory/55">{brand.city}, {brand.country}</span>
           </address>

@@ -1,4 +1,5 @@
 import type { Dictionary } from "./types";
+import { brand } from "../brand";
 
 export const fr: Dictionary = {
   nav: { "01": "Accueil", "02": "À Propos", "03": "Services", "04": "Portfolio", "05": "Témoignages", "06": "Journal", "07": "FAQ", "08": "Contact" },
@@ -71,6 +72,14 @@ export const fr: Dictionary = {
     },
   },
   legal: { eyebrow: "Mentions Légales", titleA: "Cadre", titleEm: "légal", titleB: ".", lede: "Transparence sur l'édition, l'hébergement et le traitement de vos données." },
+  demo: {
+    label: "Démo",
+    notice: "Ceci est une copie, pour portfolio, du site créé pour la maison de couture GENIUS.W. L'e-mail et le téléphone sont des exemples, et le formulaire de contact n'envoie rien.",
+    credit: "Site : Juns Sashu. Espace admin et menu mobile : Collyn Nguebeh.",
+    adminOff: "L'espace admin est désactivé dans cette démo.",
+    adminOffText: "Sur le vrai site, la maison y modifie ses articles, ses pièces, ses témoignages et ses services.",
+    form: { reply: "Démo : ce formulaire n'envoie rien", received: "Démo : rien n'a été envoyé.", receivedLede: "Sur le vrai site, le visiteur voit ici que son message a bien été reçu." },
+  },
   notFound: { code: "Erreur 404", title: "Cette pièce n'existe plus.", lede: "Peut-être a-t-elle été archivée. Revenez à l'accueil ou explorez le portfolio." },
   footer: {
     sloganLeft: "Une maison qui taille la pièce avant la marque.",
@@ -105,7 +114,7 @@ export const fr: Dictionary = {
     legal: "Mentions légales", legalDesc: "Mentions légales et politique de confidentialité du site GENIUS.W.",
   },
   legalSections: [
-    { h: "Éditeur", b: "Site édité par Junius Wabo, fondateur de la maison GENIUS.W. Activité : stylisme, modélisme, haute couture, prêt-à-porter et accessoires. Siège : Yaoundé, Cameroun. Contact : juniuswabo@gmail.com." },
+    { h: "Éditeur", b: `Site édité par Junius Wabo, fondateur de la maison GENIUS.W. Activité : stylisme, modélisme, haute couture, prêt-à-porter et accessoires. Siège : Yaoundé, Cameroun. Contact : ${brand.email}.` },
     { h: "Hébergement", b: "Hébergé par Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, USA." },
     { h: "Propriété intellectuelle", b: "L'ensemble des contenus (textes, visuels, motifs, design d'interface) est la propriété exclusive de GENIUS.W. Toute reproduction, intégrale ou partielle, est interdite sans accord écrit." },
     { h: "Données personnelles", b: "Les données collectées via le formulaire de contact servent uniquement à répondre à votre demande. Elles ne sont ni revendues, ni cédées." },

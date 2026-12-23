@@ -25,6 +25,26 @@ npm run build  # production build (27 routes)
 npm start
 ```
 
+## Portfolio demo
+
+A build made with `NEXT_PUBLIC_DEMO=1` is a demo that is safe to show to anyone:
+
+- the email and phone number are samples, and neither is a link;
+- the contact form says that nothing was sent;
+- the admin area is off, even if `ADMIN_PASSWORD` is set;
+- a notice at the top of every page says it is a demo and credits the authors;
+- search engines are asked not to index it, and the sitemap is empty.
+
+`vercel.json` turns the demo on for every Vercel build. To put the real site on
+Vercel instead, set `NEXT_PUBLIC_DEMO=0` in the project's environment variables.
+Its admin area saves to files, which Vercel does not keep: use the Docker setup
+when the admin is needed.
+
+```bash
+NEXT_PUBLIC_DEMO=1 npm run build && npm start
+npm run test:demo   # in a second terminal
+```
+
 ## What's inside
 
 ```

@@ -3,6 +3,7 @@
 import { Mail } from "lucide-react";
 import { InstagramIcon, FacebookIcon } from "./brand-icons";
 import { brand } from "@/lib/brand";
+import { isDemo } from "@/lib/demo";
 import { useT } from "@/components/providers/preferences-context";
 import { cn } from "@/lib/cn";
 
@@ -26,11 +27,13 @@ export const SocialLinks = ({ className, variant = "row" }: Props) => {
           <FacebookIcon size={ICON_SIZE} /> Facebook
         </a>
       </li>
-      <li>
-        <a href={`mailto:${brand.email}`} aria-label={`${s.emailAria} : ${brand.email}`} className={ITEM_CLASS}>
-          <Mail size={ICON_SIZE} aria-hidden /> {brand.email}
-        </a>
-      </li>
+      {isDemo ? null : (
+        <li>
+          <a href={`mailto:${brand.email}`} aria-label={`${s.emailAria} : ${brand.email}`} className={ITEM_CLASS}>
+            <Mail size={ICON_SIZE} aria-hidden /> {brand.email}
+          </a>
+        </li>
+      )}
     </ul>
   );
 };

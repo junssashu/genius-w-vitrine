@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { useT } from "@/components/providers/preferences-context";
 import { brand } from "@/lib/brand";
+import { isDemo } from "@/lib/demo";
 
 export const CtaBottom = () => {
   const t = useT();
@@ -24,7 +25,7 @@ export const CtaBottom = () => {
         <Reveal delay={0.3}>
           <div className="flex flex-wrap gap-4">
             <Button href="/contact" variant="primary">{t.cta.bookAppointment}</Button>
-            <Button href={`mailto:${brand.email}`} variant="ghost">{t.cta.writeFounder}</Button>
+            {isDemo ? null : <Button href={`mailto:${brand.email}`} variant="ghost">{t.cta.writeFounder}</Button>}
           </div>
         </Reveal>
       </div>

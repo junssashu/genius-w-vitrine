@@ -8,6 +8,7 @@
     "start": "next start",
     "test": "playwright test",
     "test:headed": "playwright test --headed",
+    "test:demo": "playwright test --config playwright.demo.config.ts",
     "test:ui": "playwright test --ui",
     "test:report": "playwright show-report tests/report"
   },
