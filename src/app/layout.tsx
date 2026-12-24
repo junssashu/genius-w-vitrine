@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Italiana, Manrope } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/layout/nav";
+import { SiteChrome } from "@/components/layout/site-chrome";
 import { Footer } from "@/components/layout/footer";
 import { Cursor } from "@/components/layout/cursor";
 import { SmoothScroll } from "@/components/layout/smooth-scroll";
@@ -98,15 +99,18 @@ export default async function RootLayout({
           <SmoothScroll />
           <Cursor />
           <div className="grain" aria-hidden />
-          <Nav />
-          <div className="pt-20 lg:pt-24">
-            {isDemo ? <DemoNotice /> : null}
-            <GreetingBanner />
-            <main id="main" tabIndex={-1} className="relative">
-              {children}
-            </main>
-          </div>
-          <Footer />
+          <SiteChrome
+            nav={<Nav />}
+            banner={
+              <>
+                {isDemo ? <DemoNotice /> : null}
+                <GreetingBanner />
+              </>
+            }
+            footer={<Footer />}
+          >
+            {children}
+          </SiteChrome>
           {isDemo ? null : <OrgJsonLd />}
         </PreferencesProvider>
       </body>
